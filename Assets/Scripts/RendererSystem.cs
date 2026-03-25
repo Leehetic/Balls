@@ -1,6 +1,7 @@
 using UnityEngine;
 using Game.Registries;
 
+//Box2D C-Style API. Неактуально.
 
 namespace Game.Systems
 {

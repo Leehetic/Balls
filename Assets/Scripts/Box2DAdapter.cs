@@ -2,6 +2,8 @@ using UnityEngine;
 using System.Collections.Generic;
 using Box2D.NET;
 
+//Box2D C-Style API. Неактуально.
+
 namespace Box2D.Adapter
 {
 public class Box2DAdapter

@@ -3,43 +3,36 @@ using System.Collections.Generic;
 using Game.Registries;
 using Game.Factories;
 using Game.Systems;
-using Box2D.Adapter;
 
 public class BootsTrapper : MonoBehaviour
 {
-	private Box2DAdapter adapter;
-	
-	
 	[SerializeField] private SpritesRegistry regSpr;
 	
 	private MovRegistry regMov;
 	private PlayersRegistry regPl;
 	private ObjectsRegistry regObj;
+	private CollidersRegistry regCol;
 	
 	private ObjectsFactory facObj;
 	
 	private MovementSystem sysMov;
 	private PlayerInputSystem sysInp;
 	private BounceSystem sysBounce;
-	private RendererSystem sysRenderer;
     
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
-		adapter = new();
-		
 		regSpr.Init();
 		
-		
+		regCol = new();
 		regMov = new();
 		regObj = new();
 		regPl = new(regMov);
 		
-		facObj = new(regMov, regSpr, regObj, adapter);
+		facObj = new(regMov, regSpr, regObj, regCol);
 		
-		sysMov = new(regMov, adapter);
+		sysMov = new(regMov);
 		sysInp = new(regPl);
-		sysRenderer = new(regMov, regObj);
 		//sysBounce = new(regCol, regMov, bufCol);
 		
 		
@@ -81,7 +74,6 @@ public class BootsTrapper : MonoBehaviour
     {
 		float dt = Time.fixedDeltaTime;
 		sysMov.Tick(dt);
-		sysRenderer.Tick();
 		
 		sysInp.Tick();
 		//sysBounce.Tick();

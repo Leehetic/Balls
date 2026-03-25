@@ -3,18 +3,16 @@ using System.Collections.Generic;
 using Game.Registries;
 using Game.Primitives;
 using Game.Systems;
-using Box2D.Adapter;
 
 namespace Game.Factories
 {
 	public class ObjectsFactory
 	{
-		private Box2DAdapter adapter;
 		private SpritesRegistry regSpr;
 		
 		private MovRegistry regMov;
-		private CollidersRegistry regCol;
 		private ObjectsRegistry regObj;
+		private CollidersRegistry regCol;
 		
 		private CollisionBuffer bufCol;
 	
@@ -22,7 +20,8 @@ namespace Game.Factories
 		{
 			var tCircle = Factory2D.CreateCircle(pos, scale, regSpr.Get("Circle"));
 			int id = regObj.Register(tCircle);
-			regMov.Register(adapter.CreateCircle(pos, scale / 2f), id);
+			regMov.Register(tCircle.AddComponent<Rigidbody2D>(), id);
+			regCol.Register(tCircle.AddComponent<CircleCollider2D>(), id, 1f);
 
 			return id;
 		}
@@ -33,19 +32,21 @@ namespace Game.Factories
 		{
 			var tRect = Factory2D.CreateRectangle(pos, scale, regSpr.Get("Rectangle"));
 			int id = regObj.Register(tRect);
-			regMov.Register(adapter.CreateRectangle(pos, scale), id);
+			var rb = tRect.AddComponent<Rigidbody2D>();
+			rb.bodyType = RigidbodyType2D.Static;
+			regMov.Register(rb, id);
+			regCol.Register(tRect.AddComponent<BoxCollider2D>(), id, 0f);
 		
 			return id;
 		}
 		
-		public ObjectsFactory(MovRegistry regMov_, SpritesRegistry regSpr_, ObjectsRegistry regObj_, Box2DAdapter Adapter)
+		public ObjectsFactory(MovRegistry regMov_, SpritesRegistry regSpr_, ObjectsRegistry regObj_, CollidersRegistry regCol_)
 		{
-			adapter = Adapter;
-			
 			regSpr = regSpr_;
 			
 			regMov = regMov_;
 			regObj = regObj_;
+			regCol = regCol_;
 		}
 	}
 }

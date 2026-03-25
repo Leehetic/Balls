@@ -8,7 +8,7 @@ namespace Game.Registries
 		private Dictionary<int, Collider2D> cols = new();
 		private Dictionary<Collider2D, int> ids = new();
 		
-		public Collider2D Register(Collider2D col, float bounciness, int id)
+		public Collider2D Register(Collider2D col, int id, float bounciness)
 		{
 			PhysicsMaterial2D mat = new();
 			mat.bounciness = bounciness;
