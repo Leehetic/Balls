@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: 2008790e550ab7f4ba9c4eb4fa99c5ee
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - circleSprite: {fileID: -2413806693520163455, guid: f89cea93e9f32a149b5d90d9dd65800f, type: 3}
+  executionOrder: 200
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
