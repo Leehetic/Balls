@@ -13,6 +13,8 @@ public class BootsTrapper : MonoBehaviour
 	private ObjectsRegistry regObj;
 	private CollidersRegistry regCol;
 	
+	private CollisionBuffer bufCol;
+	
 	private ObjectsFactory facObj;
 	
 	private MovementSystem sysMov;
@@ -29,22 +31,19 @@ public class BootsTrapper : MonoBehaviour
 		regObj = new();
 		regPl = new(regMov);
 		
-		facObj = new(regMov, regSpr, regObj, regCol);
+		bufCol = new();
+		
+		facObj = new(regMov, regSpr, regObj, regCol, bufCol);
 		
 		sysMov = new(regMov);
 		sysInp = new(regPl);
-		//sysBounce = new(regCol, regMov, bufCol);
-		
-		
+		sysBounce = new(regCol, regMov, bufCol);
 		
 		CreateCamera();
 		
 		Controller tPlayer = regPl.Register();
 		sysInp.Bind(0);
-        tPlayer.Bind(facObj.AddCircle(new Vector2(0, 0), 1.5f));
-        
-		//facObj.SetV(0, new Vector2(3f, 4f));
-		
+        tPlayer.Bind(facObj.AddCircle(new Vector2(0, 0), 1.5f));		
 		
 		facObj.AddCircle(new Vector2(-5, 0), 1.5f);
         //facObj.AddCircle(new Vector2(-5, 3), 1.5f);
@@ -53,11 +52,23 @@ public class BootsTrapper : MonoBehaviour
 		facObj.AddRectangle(new Vector2(0, -5), new Vector2(17, 1));
 		facObj.AddRectangle(new Vector2(0, 5), new Vector2(17, 1));
 		
-		//facObj.SetV(0, new Vector2(3f, 4f));
 		facObj.SetV(1, new Vector2(6f, 8f));
-		//facObj.SetV(2, new Vector2(5f, 4f));
 		
 		
+		Physics2D.simulationMode = SimulationMode2D.Script;
+    }
+
+    // Update is called once per frame
+    void FixedUpdate()
+    {
+		float dt = Time.fixedDeltaTime;
+		for(int i = 0; i < 8; i++)
+		{
+			sysInp.Tick();
+			sysMov.Tick();
+			Physics2D.Simulate(dt / 8f);
+			sysBounce.Tick();
+		}
 		
     }
 	
@@ -68,15 +79,4 @@ public class BootsTrapper : MonoBehaviour
 		camera.orthographic = true;
 		cam.transform.position = new Vector3(0, 0, -10);
 	}
-
-    // Update is called once per frame
-    void FixedUpdate()
-    {
-		float dt = Time.fixedDeltaTime;
-		sysMov.Tick(dt);
-		
-		sysInp.Tick();
-		//sysBounce.Tick();
-		
-    }
 }

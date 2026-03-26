@@ -7,16 +7,12 @@ namespace Game.Systems
 	{
 		private MovRegistry MR;
 		
-		public void Tick(float dt)
+		public void Tick()
 		{
 			foreach (Movable m in MR.All())
 			{
 				var t = m.MI.Force;
-				m.AddForce(t);
-				
-				Vector2 Acceleration = m.DrainForce() * m.InvMass;
-				
-				m.linearVelocity += Acceleration * dt;
+				m.Rb.AddForce(t);
 				
 				m.MI.Clear();
 			}

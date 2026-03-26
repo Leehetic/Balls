@@ -22,6 +22,7 @@ namespace Game.Factories
 			int id = regObj.Register(tCircle);
 			regMov.Register(tCircle.AddComponent<Rigidbody2D>(), id);
 			regCol.Register(tCircle.AddComponent<CircleCollider2D>(), id, 1f);
+			tCircle.AddComponent<CollisionBridge2D>().Init(id, bufCol, regCol);
 
 			return id;
 		}
@@ -36,17 +37,20 @@ namespace Game.Factories
 			rb.bodyType = RigidbodyType2D.Static;
 			regMov.Register(rb, id);
 			regCol.Register(tRect.AddComponent<BoxCollider2D>(), id, 0f);
+			tRect.AddComponent<CollisionBridge2D>().Init(id, bufCol, regCol);
 		
 			return id;
 		}
 		
-		public ObjectsFactory(MovRegistry regMov_, SpritesRegistry regSpr_, ObjectsRegistry regObj_, CollidersRegistry regCol_)
+		public ObjectsFactory(MovRegistry regMov_, SpritesRegistry regSpr_, ObjectsRegistry regObj_, CollidersRegistry regCol_, CollisionBuffer bufCol_)
 		{
 			regSpr = regSpr_;
 			
 			regMov = regMov_;
 			regObj = regObj_;
 			regCol = regCol_;
+			
+			bufCol = bufCol_;
 		}
 	}
 }

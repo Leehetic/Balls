@@ -12,6 +12,7 @@ namespace Game.Registries
 		{
 			rb.gravityScale = 0;
 			Movable m = new Movable(rb, new MoveIntent(), mass);
+			rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
 			
 			regMov.Add(id, m);
 			
