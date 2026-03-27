@@ -34,8 +34,7 @@ namespace Game.Registries
 		{
 			var intent = MR.GetIntent(ControlledID);
 			
-			float ForceValue = 5f; //test
-			intent.Force = dir * ForceValue;
+			intent.IntentDirection = dir;
 		}
 		
 		public Controller(MovRegistry MR_)

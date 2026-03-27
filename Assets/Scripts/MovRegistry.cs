@@ -31,6 +31,7 @@ namespace Game.Registries
 	
 public class Movable
 {
+	public float InelasticSpeed = 6f;
 	public float Mass;
 	public float InvMass;
 	public Rigidbody2D Rb;
@@ -63,8 +64,9 @@ public class Movable
 		set => Rb.transform.position = value;
 	}
 	
-	public Movable(Rigidbody2D Rb_, MoveIntent MI_, float Mass_ = 1f)
+	public Movable(Rigidbody2D Rb_, MoveIntent MI_, float Mass_ = 1f, float InelasticSpeed_ = 6f)
 	{
+		InelasticSpeed = InelasticSpeed_;
 		Mass = Mass_;
 		if (Mass != 0f) InvMass = 1f / Mass;
 		else InvMass = 0f;
@@ -75,16 +77,17 @@ public class Movable
 
 public class MoveIntent
 {
-	public Vector2 Force;
+	public Vector2 IntentDirection;
+	public float DefaultForce = 5f;
 	
-	public MoveIntent(Vector2 force = default)
+	public MoveIntent(Vector2 dir = default)
 	{
-		Force = force;
+		IntentDirection = dir;
 	}
 	
 	public void Clear()
 	{
-		Force = Vector2.zero;
+		IntentDirection = Vector2.zero;
 	}
 }
 	

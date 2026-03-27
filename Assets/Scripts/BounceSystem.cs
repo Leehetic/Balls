@@ -38,7 +38,7 @@ namespace Game.Systems
 				
 				float NormalVelocity = Vector2.Dot(RelativeVelocity, Normal);
 				
-				float VMax = 3f; //test
+				float VMax = FirstBody.InelasticSpeed;
 				
 				if (NormalVelocity >= VMax) FirstBody.linearVelocity -= NormalVelocity * Normal;
 			}

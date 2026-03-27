@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Game.Registries;
 using Game.Factories;
 using Game.Systems;
+using Testing;
 
 public class BootsTrapper : MonoBehaviour
 {
@@ -16,10 +17,12 @@ public class BootsTrapper : MonoBehaviour
 	private CollisionBuffer bufCol;
 	
 	private ObjectsFactory facObj;
+	private AdditionalFunctions TestFuncs; //Функции для теста
 	
 	private MovementSystem sysMov;
 	private PlayerInputSystem sysInp;
 	private BounceSystem sysBounce;
+	private CameraSystem sysCamera;
     
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -34,49 +37,43 @@ public class BootsTrapper : MonoBehaviour
 		bufCol = new();
 		
 		facObj = new(regMov, regSpr, regObj, regCol, bufCol);
+		TestFuncs = new(facObj);
 		
 		sysMov = new(regMov);
 		sysInp = new(regPl);
 		sysBounce = new(regCol, regMov, bufCol);
+		sysCamera = new(regObj);
 		
-		CreateCamera();
+		Physics2D.simulationMode = SimulationMode2D.Script;
 		
-		Controller tPlayer = regPl.Register();
-		sysInp.Bind(0);
-        tPlayer.Bind(facObj.AddCircle(new Vector2(0, 0), 1.5f));		
-		
+		int MainId = facObj.AddCircle(new Vector2(0, 0), 1.5f);
 		facObj.AddCircle(new Vector2(-5, 0), 1.5f);
         //facObj.AddCircle(new Vector2(-5, 3), 1.5f);
-		facObj.AddRectangle(new Vector2(-9, 0), new Vector2(1, 10));
-		facObj.AddRectangle(new Vector2(9, 0), new Vector2(1, 10));
-		facObj.AddRectangle(new Vector2(0, -5), new Vector2(17, 1));
-		facObj.AddRectangle(new Vector2(0, 5), new Vector2(17, 1));
+		
+		TestFuncs.CreateRectangleRoom(40, 40);
+
 		
 		facObj.SetV(1, new Vector2(6f, 8f));
 		
-		
-		Physics2D.simulationMode = SimulationMode2D.Script;
+		Controller tPlayer = regPl.Register();
+		sysInp.Bind(0);
+        tPlayer.Bind(MainId);
+		sysCamera.BindCameraTo(MainId);
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
+		int Substeps = 8;
 		float dt = Time.fixedDeltaTime;
-		for(int i = 0; i < 8; i++)
+		for(int i = 0; i < Substeps; i++)
 		{
 			sysInp.Tick();
 			sysMov.Tick();
-			Physics2D.Simulate(dt / 8f);
+			Physics2D.Simulate(dt / (float)Substeps);
 			sysBounce.Tick();
+			sysCamera.Tick();
 		}
 		
     }
-	
-	void CreateCamera()
-	{
-		GameObject cam = new GameObject("Main Camera");
-		Camera camera = cam.AddComponent<Camera>();
-		camera.orthographic = true;
-		cam.transform.position = new Vector3(0, 0, -10);
-	}
 }

@@ -11,10 +11,10 @@ namespace Game.Systems
 		{
 			foreach (Movable m in MR.All())
 			{
-				var t = m.MI.Force;
-				m.Rb.AddForce(t);
+				var t = m.MI;
+				m.Rb.AddForce(t.IntentDirection * t.DefaultForce);
 				
-				m.MI.Clear();
+				t.Clear();
 			}
 		}
 		
