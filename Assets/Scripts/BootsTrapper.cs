@@ -13,16 +13,18 @@ public class BootsTrapper : MonoBehaviour
 	private PlayersRegistry regPl;
 	private ObjectsRegistry regObj;
 	private CollidersRegistry regCol;
+	private InputSystemsRegistry regInpSys;
 	
 	private CollisionBuffer bufCol;
 	
 	private ObjectsFactory facObj;
+	private PlayersFactory facPl;
 	private AdditionalFunctions TestFuncs; //Функции для теста
 	
 	private MovementSystem sysMov;
-	private PlayerInputSystem sysInp;
 	private BounceSystem sysBounce;
 	private CameraSystem sysCamera;
+	private InputSystem sysInp;
     
 	// Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -33,32 +35,28 @@ public class BootsTrapper : MonoBehaviour
 		regMov = new();
 		regObj = new();
 		regPl = new(regMov);
+		regInpSys = new();
 		
 		bufCol = new();
 		
 		facObj = new(regMov, regSpr, regObj, regCol, bufCol);
+		facPl = new(regPl, regMov, regInpSys, facObj);
 		TestFuncs = new(facObj);
 		
 		sysMov = new(regMov);
-		sysInp = new(regPl);
+		sysInp = new(regInpSys);
 		sysBounce = new(regCol, regMov, bufCol);
 		sysCamera = new(regObj);
 		
 		Physics2D.simulationMode = SimulationMode2D.Script;
 		
-		int MainId = facObj.AddCircle(new Vector2(0, 0), 1.5f);
-		facObj.AddCircle(new Vector2(-5, 0), 1.5f);
-        //facObj.AddCircle(new Vector2(-5, 3), 1.5f);
-		
 		TestFuncs.CreateRectangleRoom(40, 40);
-
 		
-		facObj.SetV(1, new Vector2(6f, 8f));
-		
-		Controller tPlayer = regPl.Register();
-		sysInp.Bind(0);
-        tPlayer.Bind(MainId);
-		sysCamera.BindCameraTo(MainId);
+		facPl.CreateHumanPlayer(new Vector2(-10, 0));
+		facPl.CreateAIPlayer(new Vector2(10, 0));
+		facPl.CreateAIPlayer(new Vector2(0, 10));
+		facPl.CreateAIPlayer(new Vector2(0, -10));
+		sysCamera.BindCameraTo(4);
     }
 
     // Update is called once per frame
@@ -68,7 +66,7 @@ public class BootsTrapper : MonoBehaviour
 		float dt = Time.fixedDeltaTime;
 		for(int i = 0; i < Substeps; i++)
 		{
-			sysInp.Tick();
+			sysInp.Tick(dt);
 			sysMov.Tick();
 			Physics2D.Simulate(dt / (float)Substeps);
 			sysBounce.Tick();
