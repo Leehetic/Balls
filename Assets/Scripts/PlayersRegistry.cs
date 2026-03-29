@@ -9,14 +9,15 @@ namespace Game.Registries
 		
 		private Dictionary<int, Controller> controllers = new();
 		
-		public Controller Register()
+		public int Register(Controller tController)
 		{
 			int id = controllers.Count;
-			var tController = new HumanController(MR);
 			controllers.Add(id, tController); //Тоже возможна коллизия.
 			
-			return tController;
+			return id;
 		}
+		
+		public Dictionary<int, Controller> All() => controllers;
 		
 		public Controller Get(int num) => controllers[num];
 		

@@ -14,7 +14,7 @@ public class CameraSystem
 		GameObject cam = new GameObject("Main Camera");
 		camera = cam.AddComponent<Camera>();
 		camera.orthographic = true;
-		camera.transform.position = new Vector3(0, 0, -10);
+		camera.transform.position = new Vector3(0, 0, -200);
 		
 		OR = OR_;
 	}

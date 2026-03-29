@@ -40,7 +40,7 @@ namespace Game.Systems
 				
 				float VMax = FirstBody.InelasticSpeed;
 				
-				if (NormalVelocity >= VMax) FirstBody.linearVelocity -= NormalVelocity * Normal;
+				if (NormalVelocity >= VMax) FirstBody.linearVelocity -= (FirstBody.linearVelocity * Normal) * Normal;
 			}
 			
 			CB.Clear();

@@ -37,21 +37,6 @@ public class Movable
 	public Rigidbody2D Rb;
 	public MoveIntent MI;
 	
-	public Vector2 AccumulatedForce 
-	{
-		get; 
-		private set;
-	}
-	
-	public Vector2 DrainForce()
-	{
-		Vector2 f = AccumulatedForce;
-		AccumulatedForce = Vector2.zero;
-		return f;
-	}
-	
-	public void AddForce(Vector2 Force_) => AccumulatedForce += Force_;
-	
 	public Vector2 linearVelocity
 	{
 		get => Rb.linearVelocity;
