@@ -11,10 +11,9 @@ namespace Game.Systems
 		{
 			foreach (Movable m in MR.All())
 			{
-				var t = m.MI;
-				m.Rb.AddForce(t.IntentDirection * t.DefaultForce);
+				Vector2 IntentForce = m.DrainForce();
 				
-				t.Clear();
+				m.AddForce(IntentForce);
 			}
 		}
 		

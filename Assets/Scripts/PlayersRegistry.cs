@@ -26,16 +26,19 @@ namespace Game.Registries
 	public class Controller
 	{
 		private MovRegistry MR;
-		private int ControlledID;
+		public int ControlledID {get; private set;}
+		public Movable ControlledMovable => MR.Get(ControlledID);
 		
 		public void Bind(int num) => ControlledID = num;
 		
+		
 		public void SetIntent(Vector2 dir)
 		{
-			var intent = MR.GetIntent(ControlledID);
+			var intent = MR.Get(ControlledID);
 			
-			intent.IntentDirection = dir;
+			intent.SetIntent(dir);
 		}
+		
 		
 		public Controller(MovRegistry MR_)
 		{

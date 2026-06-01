@@ -32,10 +32,10 @@ namespace Game.Registries
 public class Movable
 {
 	public float InelasticSpeed = 6f;
-	public float Mass;
-	public float InvMass;
-	public Rigidbody2D Rb;
-	public MoveIntent MI;
+	public float Mass {get; private set;}
+	public float InvMass {get; private set;}
+	public Rigidbody2D Rb {get; private set;}
+	public MoveIntent MI {get; private set;}
 	
 	public Vector2 AccumulatedForce 
 	{
@@ -58,6 +58,12 @@ public class Movable
 		set => Rb.linearVelocity = value;
 	}
 	
+	public void SetIntent(Vector2 Dir) => MI.SetIntent(Dir);
+	
+	public Vector2 DrainForce() => MI.DrainForce();
+	
+	public void AddForce(Vector2 Force) => Rb.AddForce(Force);
+	
 	public Vector2 position
 	{
 		get => Rb.transform.position;
@@ -77,12 +83,22 @@ public class Movable
 
 public class MoveIntent
 {
-	public Vector2 IntentDirection;
+	public Vector2 IntentDirection {get; private set;}
 	public float DefaultForce = 5f;
 	
 	public MoveIntent(Vector2 dir = default)
 	{
 		IntentDirection = dir;
+	}
+	
+	public void SetIntent(Vector2 Dir) => IntentDirection = Dir;
+	
+	public Vector2 DrainForce()
+	{
+		Vector2 t = IntentDirection * DefaultForce;
+		Clear();
+		
+		return t;
 	}
 	
 	public void Clear()

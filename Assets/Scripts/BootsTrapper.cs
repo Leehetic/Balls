@@ -50,6 +50,7 @@ public class BootsTrapper : MonoBehaviour
 		facObj.AddCircle(new Vector2(-5, 0), 1.5f);
         //facObj.AddCircle(new Vector2(-5, 3), 1.5f);
 		
+<<<<<<< Updated upstream
 		TestFuncs.CreateRectangleRoom(40, 40);
 
 		
@@ -59,6 +60,13 @@ public class BootsTrapper : MonoBehaviour
 		sysInp.Bind(0);
         tPlayer.Bind(MainId);
 		sysCamera.BindCameraTo(MainId);
+=======
+		facPl.CreateHumanPlayer(new Vector2(-10, 0));
+		facPl.CreateAIPlayer(new Vector2(10, 0));
+		//facPl.CreateAIPlayer(new Vector2(0, 10));
+		//facPl.CreateAIPlayer(new Vector2(0, -10));
+		sysCamera.BindCameraTo(4);
+>>>>>>> Stashed changes
     }
 
     // Update is called once per frame
